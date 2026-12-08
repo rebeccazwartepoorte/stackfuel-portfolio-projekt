@@ -10,3 +10,5 @@ wheels/
 .venv
 # Rohdaten
 data/raw/
+# Processed data
+data/processed/
