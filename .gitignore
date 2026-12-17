@@ -12,3 +12,5 @@ wheels/
 data/raw/
 # Processed data
 data/processed/
+# Presentation figures
+/figures/

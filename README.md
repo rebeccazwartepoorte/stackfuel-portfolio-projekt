@@ -107,6 +107,8 @@ The following methods are applied:
 - GroupKFold Cross-Validation
 - Machine Learning Pipelines
 - Validation Curves
+- Random Forest Regression
+- GridSearchCV with grouped cross-validation
 
 ## Model Performance
 
@@ -120,6 +122,8 @@ from 46 previously unseen battery cells.
 | Multiple Linear Regression - Full Spectrum | 56 | 0.905 | 4.60 | 5.73 |
 | Scikit-learn Linear Regression | 56 | 0.905 | 4.60 | 5.73 |
 | Ridge Regression - Alpha 1.0 | 56 | 0.898 | 4.62 | 5.95 |
+| Ridge Regression - Selected Alpha (1e-8) | 56 | 0.905 | 4.60 | 5.73 |
+| Random Forest Regression | 56 | 0.976 | 2.18 | 2.91 |
 
 MAE and RMSE are expressed in SOH percentage points.
 
@@ -140,6 +144,10 @@ MAE and RMSE are expressed in SOH percentage points.
 
 - Potential multicollinearity among impedance features
   motivates the investigation of regularized regression models.
+
+- On 46 held-out KIT battery cells, the Random Forest reduced
+  the test MAE from 4.60 to 2.18 SOH percentage points compared
+  with full-spectrum linear regression.
 
 ## Technologies and Libraries
 
@@ -196,26 +204,19 @@ through the .gitignore file.
 
 ## Limitations and Future Work
 
-The current analysis is restricted to the selected battery
-chemistry, measurement temperature and nominal state of charge.
+The models were trained and evaluated using KIT impedance
+spectra measured at room temperature and a nominal state
+of charge (SOC) of 50%.
 
-Further work includes:
-
-- Optimization of the Ridge regularization parameter
-- Evaluation of additional regression methods
-- Investigation of nonlinear relationships
-- External validation using an independent battery dataset
-- Investigation of prediction robustness under different
-  experimental conditions
+Future work will assess whether the models can be validated
+on an independent battery dataset and how prediction
+performance changes under different measurement conditions.
 
 ## Project Status
 
-Work in progress.
-
-The data preparation, EIS-EOC matching, linear regression
-models and initial Ridge regression have been completed.
-Hyperparameter optimization and further model evaluation
-are ongoing.
+The KIT analysis is complete. It covers EIS data preparation,
+matching spectra with capacity-based SOH, and model evaluation
+on held-out KIT battery cells.
 
 ## Author
 
